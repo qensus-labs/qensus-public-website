@@ -1,0 +1,21 @@
+{
+  "draft": true,
+  "order": 99,
+  "topic": "Elastic",
+  "en": {
+    "title": "Example course with every field",
+    "summary": "One or two sentences. Shown in the catalog and at the top of the course page.",
+    "level": "Foundation",
+    "duration": "3 days",
+    "format": "Classroom or online",
+    "language": "Dutch or English",
+    "price": "On request",
+    "certification": "Name of the exam",
+    "body": ["Optional longer description. Each entry is a paragraph."],
+    "outline": ["First module", "Second module", "Third module"],
+    "audience": ["Security analysts", "Platform engineers"],
+    "prerequisites": ["Basic Linux knowledge"],
+    "dates": ["Date and place"]
+  },
+  "nl": { "title": "Voorbeeldtraining met alle velden", "summary": "Velden die je hier weglaat, worden uit de standaardtaal overgenomen." }
+}

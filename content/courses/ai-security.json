@@ -1,0 +1,34 @@
+{
+  "order": 1,
+  "topic": "AI",
+  "en": {
+    "title": "AI Security",
+    "summary": "Learn how AI applications and agents are attacked, and how to design, test and monitor them so that an attack is contained and noticed.",
+    "outline": [
+      "How an AI application works: model, context, tools and memory",
+      "Threats, using the OWASP Top 10 for LLM Applications, the OWASP Top 10 for Agentic Applications and MITRE ATLAS",
+      "Prompt injection, direct and through documents, web pages and tools",
+      "Limiting what an agent can reach: identity, permissions and human approval",
+      "Supply chain: models, data, packages and MCP servers",
+      "Testing an AI application as an attacker would",
+      "Detection rules and incident response for AI systems"
+    ],
+    "audience": ["Security engineers and SOC analysts", "Architects and developers who build AI applications"],
+    "prerequisites": ["Basic knowledge of application security"]
+  },
+  "nl": {
+    "title": "AI Security",
+    "summary": "Leer hoe AI-applicaties en agents worden aangevallen, en hoe je ze zo ontwerpt, test en monitort dat een aanval beperkt blijft en wordt opgemerkt.",
+    "outline": [
+      "Hoe een AI-applicatie werkt: model, context, tools en geheugen",
+      "Dreigingen, aan de hand van de OWASP Top 10 for LLM Applications, de OWASP Top 10 for Agentic Applications en MITRE ATLAS",
+      "Prompt injection, direct en via documenten, webpagina’s en tools",
+      "Beperken waar een agent bij kan: identiteit, rechten en menselijke goedkeuring",
+      "Supply chain: modellen, data, packages en MCP-servers",
+      "Een AI-applicatie testen zoals een aanvaller dat zou doen",
+      "Detectieregels en incidentrespons voor AI-systemen"
+    ],
+    "audience": ["Security engineers en SOC-analisten", "Architecten en ontwikkelaars die AI-applicaties bouwen"],
+    "prerequisites": ["Basiskennis van applicatiebeveiliging"]
+  }
+}

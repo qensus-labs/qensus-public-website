@@ -1,0 +1,34 @@
+{
+  "order": 2,
+  "topic": "AI",
+  "en": {
+    "title": "Agentic SOC",
+    "summary": "Learn how to let AI agents take over repetitive SOC work step by step, while analysts keep control over the decisions that matter.",
+    "outline": [
+      "From playbooks to agents: what changes and what stays",
+      "Choosing the first use cases: triage, enrichment and case creation",
+      "Giving an agent context: alerts, threat intelligence and asset data",
+      "Deciding what an agent may do itself and what needs approval",
+      "Building and testing an agentic workflow",
+      "Measuring results: time saved, missed threats and wrong decisions",
+      "Securing and monitoring the agents themselves"
+    ],
+    "audience": ["SOC analysts and detection engineers", "SOC managers and security architects"],
+    "prerequisites": ["Experience with a SIEM and with incident handling"]
+  },
+  "nl": {
+    "title": "Agentic SOC",
+    "summary": "Leer hoe je AI-agents stap voor stap repeterend SOC-werk laat overnemen, terwijl analisten de regie houden over de beslissingen die ertoe doen.",
+    "outline": [
+      "Van playbooks naar agents: wat verandert en wat blijft",
+      "De eerste use cases kiezen: triage, verrijking en cases aanmaken",
+      "Een agent context geven: alerts, threat intelligence en gegevens over assets",
+      "Bepalen wat een agent zelf mag doen en waarvoor goedkeuring nodig is",
+      "Een agentic workflow bouwen en testen",
+      "Resultaten meten: tijdwinst, gemiste dreigingen en verkeerde beslissingen",
+      "De agents zelf beveiligen en monitoren"
+    ],
+    "audience": ["SOC-analisten en detection engineers", "SOC-managers en security architecten"],
+    "prerequisites": ["Ervaring met een SIEM en met het afhandelen van incidenten"]
+  }
+}

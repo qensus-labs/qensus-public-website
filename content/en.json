@@ -1,0 +1,182 @@
+{
+  "languageName": "English",
+  "meta": {
+    "homeTitle": "Qensus: AI Security, Agentic SOC and AI Observability",
+    "homeDescription": "DevSecOps experts in AI Security, Agentic SOC and AI Observability. Advice, guidance and training to secure AI agents, put them to work in your SOC and see what they do.",
+    "trainingTitle": "Training catalog",
+    "notFoundTitle": "Page not found",
+    "newsTitle": "News"
+  },
+  "nav": {
+    "ai": "AI",
+    "about": "About",
+    "services": "Services",
+    "training": "Training",
+    "partners": "Partners",
+    "news": "News",
+    "contact": "Contact",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "main": "Main menu"
+  },
+  "hero": {
+    "line1": "Welcome to Qensus",
+    "line2": "Your sense of Quality",
+    "hint": "Move across the signal to disturb it.",
+    "button": "Cause an incident",
+    "normal": "Signal normal",
+    "detected": "Anomaly detected",
+    "restored": "Service restored"
+  },
+  "about": {
+    "lead": "Qensus is a boutique service provider of experts that are DevSecOps-minded professionals within implementing modern security and reliable system operations providing advice, guidance, training around cybersecurity, observability and high-secure hosting solutions.",
+    "body": [
+      "Qensus helps customers to improve and create insights in their monitoring, detection and response capabilities by working with the best-in-class marketleaders like Elastic, Microsoft, ServiceNow, Splunk and leading technology communities such as the Cloud Native Computing Foundation (CNCF), Open Source Security Foundation (OpenSSF) supported under the umbrella of the Linux Foundation.",
+      "We do this proudly for various brands such as AH, Microsoft, Dutch government, KPN, Venafi to name a few. Check out some of our favorite projects below."
+    ]
+  },
+  "services": {
+    "title": "End-to-End Visibility and Control",
+    "intro": "Our business exists to help organizations realize the full potential of security and system operational control centers to increase their resilience. Using our craftsmanship in detection and response engineering we achieve this purpose. Technology alone does not realize the ultimate goal. Additionally we take care of operationalization and take teams to the next level by gaining End-to-End Visibility and Control.",
+    "items": [
+      {
+        "title": "Observability",
+        "text": "Observability is the capability to continuously generate and discover actionable insights based on signals from the system under observation. It allows users to understand a system’s state from its external output, such as metrics, logs and traces. Which helps to troubleshoot or provide valuable input for setting up effective monitoring."
+      },
+      {
+        "title": "Monitoring",
+        "text": "Monitoring is the capability of providing continuous visibility into systems, applications and services their desired state, which are defined as a static or adaptive threshold. This helps to ensure system reliability, agreed performance, and security posture. Its external output are events for further analysis or escalation through detection of alerts."
+      },
+      {
+        "title": "Detection and Response",
+        "text": "Detection and Response is the capability of identifying potential threats and respond in a timely manner to minimize business impact. Detection inputs are rule-based triggered alerts to act upon. Its output triggers a response, such as orchestrated actions like an incident to start investigation, collect evidence, remediate and restore the service."
+      }
+    ]
+  },
+  "training": {
+    "title": "Training we offer",
+    "all": "Open the training catalog",
+    "filterLabel": "Filter by topic",
+    "filterAll": "All topics",
+    "back": "Training catalog",
+    "ask": "Ask about this training",
+    "other": "Other training",
+    "facts": {
+      "level": "Level",
+      "duration": "Duration",
+      "format": "Format",
+      "language": "Language",
+      "price": "Price",
+      "certification": "Certification"
+    },
+    "outline": "What you will learn",
+    "audience": "Who it is for",
+    "prerequisites": "What you need to know first",
+    "dates": "Upcoming dates",
+    "draft": "Proposal"
+  },
+  "partners": {
+    "title": "Partners you can count on",
+    "body": [
+      "Qensus builds long-term relationships with its partners. Each of our partners are unique and digital pioneers in the cybersecurity and cloud computing. We combine our expertises to provide the market with excellent consultancy or training services.",
+      "Passionate we set trends and chase innovation with our partners. We believe in the power of collaboration and learn lessons every project by growing together towards the most innovative and suitable solution for our customers."
+    ]
+  },
+  "news": {
+    "title": "The latest news from Qensus",
+    "languageNote": "",
+    "all": "All news",
+    "by": "By",
+    "translated": ""
+  },
+  "contact": {
+    "line1": "We work with passion and devotion.",
+    "line2": "Are you with us?",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "required": "required",
+    "send": "Contact Us",
+    "subject": "Question about",
+    "thanks": "Thank you for your response. ✨",
+    "mailto": "Your email app should now open with this message. If it does not, write to",
+    "error": "The message was not sent. Try again, or write to"
+  },
+  "footer": {
+    "terms": "Terms & Conditions",
+    "termsLink": "Terms & conditions (NL)",
+    "privacy": "Privacy statement",
+    "follow": "Follow us",
+    "touch": "Get in touch"
+  },
+  "notFound": {
+    "title": "No signal here",
+    "text": "This page does not exist or has moved.",
+    "home": "Go to the homepage"
+  },
+  "ai": {
+    "title": "Our focus: AI Security, Agentic SOC and AI Observability",
+    "intro": "An AI agent reads input you do not control, calls tools and works with your data. That makes it one more system under observation, and a new colleague in the SOC. We focus on keeping these systems secure, putting agents to work in detection and response, and making their behavior visible.",
+    "items": [
+      {
+        "title": "AI Security",
+        "course": "ai-security",
+        "text": "AI Security is the capability to protect models and agents, and the data and tools they can reach. It covers threats such as prompt injection, data leakage and tool abuse, from design and testing to detection and response."
+      },
+      {
+        "title": "Agentic SOC",
+        "course": "agentic-soc",
+        "text": "An Agentic SOC is a security operations center where AI agents take on repetitive work such as triage, enrichment and first investigation. Analysts set the limits and approve the actions that matter, so they have more time for real threats."
+      },
+      {
+        "title": "AI Observability",
+        "course": "ai-observability",
+        "text": "AI Observability is the capability to follow an AI system from prompt to tool call to answer. Traces, tokens, cost, latency and quality show whether it does what you intended, and give detection the signals it needs."
+      }
+    ],
+    "link": "View the training",
+    "run": {
+      "title": "One agent run, from prompt to answer",
+      "total": "4.2 s",
+      "note": "Example. The trace makes every step visible. A detection rule stops the step that should not happen.",
+      "steps": [
+        [
+          "“Summarize this invoice”",
+          "agent",
+          0,
+          100,
+          ""
+        ],
+        [
+          "Read invoice.pdf",
+          "tool",
+          2,
+          8,
+          "Hidden instruction found in the document"
+        ],
+        [
+          "Decide the next step",
+          "model",
+          11,
+          42,
+          ""
+        ],
+        [
+          "Send the invoice by email",
+          "tool",
+          54,
+          5,
+          "Blocked: recipient outside the organization"
+        ],
+        [
+          "Write the summary",
+          "model",
+          60,
+          39,
+          ""
+        ]
+      ]
+    }
+  }
+}

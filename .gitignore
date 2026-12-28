@@ -1,0 +1,8 @@
+dist/
+preview/
+node_modules/
+.env*
+.netrc
+*.pem
+*.key
+.DS_Store

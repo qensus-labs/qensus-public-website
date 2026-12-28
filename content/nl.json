@@ -1,0 +1,182 @@
+{
+  "languageName": "Nederlands",
+  "meta": {
+    "homeTitle": "Qensus: AI Security, Agentic SOC en AI Observability",
+    "homeDescription": "DevSecOps-experts in AI Security, Agentic SOC en AI Observability. Advies, begeleiding en training om AI-agents te beveiligen, in je SOC in te zetten en te zien wat ze doen.",
+    "trainingTitle": "Trainingsaanbod",
+    "notFoundTitle": "Pagina niet gevonden",
+    "newsTitle": "Nieuws"
+  },
+  "nav": {
+    "ai": "AI",
+    "about": "Over ons",
+    "services": "Diensten",
+    "training": "Training",
+    "partners": "Partners",
+    "news": "Nieuws",
+    "contact": "Contact",
+    "menu": "Menu",
+    "skip": "Naar de inhoud",
+    "language": "Taal",
+    "main": "Hoofdmenu"
+  },
+  "hero": {
+    "line1": "Welkom bij Qensus",
+    "line2": "Your sense of Quality",
+    "hint": "Beweeg over het signaal om het te verstoren.",
+    "button": "Veroorzaak een incident",
+    "normal": "Signaal normaal",
+    "detected": "Afwijking gedetecteerd",
+    "restored": "Dienst hersteld"
+  },
+  "about": {
+    "lead": "Qensus is een boutique dienstverlener met experts die denken vanuit DevSecOps. Wij implementeren moderne security en betrouwbaar systeembeheer, en geven advies, begeleiding en training rond cybersecurity, observability en streng beveiligde hosting.",
+    "body": [
+      "Qensus helpt klanten om hun monitoring, detectie en respons te verbeteren en er inzicht in te krijgen. Dat doen we samen met toonaangevende marktleiders als Elastic, Microsoft, ServiceNow en Splunk, en met technologiecommunity’s zoals de Cloud Native Computing Foundation (CNCF) en de Open Source Security Foundation (OpenSSF), die onder de Linux Foundation vallen.",
+      "We doen dit met trots voor onder andere AH, Microsoft, de Nederlandse overheid, KPN en Venafi. Bekijk hieronder een aantal van onze favoriete projecten."
+    ]
+  },
+  "services": {
+    "title": "End-to-end inzicht en controle",
+    "intro": "Wij helpen organisaties het volledige potentieel van hun security- en operationele controlecentra te benutten, zodat ze weerbaarder worden. Dat bereiken we met ons vakmanschap in detection en response engineering. Met technologie alleen haal je het uiteindelijke doel niet. Daarom verzorgen we ook de operationalisering en brengen we teams naar een hoger niveau met end-to-end inzicht en controle.",
+    "items": [
+      {
+        "title": "Observability",
+        "text": "Observability is het vermogen om continu bruikbare inzichten te genereren en te ontdekken op basis van signalen uit het geobserveerde systeem. Gebruikers begrijpen de toestand van een systeem aan de hand van de externe output, zoals metrics, logs en traces. Dat helpt bij het oplossen van problemen en levert waardevolle input voor het inrichten van effectieve monitoring."
+      },
+      {
+        "title": "Monitoring",
+        "text": "Monitoring geeft continu zicht op de gewenste toestand van systemen, applicaties en diensten, vastgelegd als een statische of adaptieve drempelwaarde. Dit helpt om betrouwbaarheid, afgesproken prestaties en het beveiligingsniveau te waarborgen. De output bestaat uit events voor verdere analyse, of voor escalatie door detectie van alerts."
+      },
+      {
+        "title": "Detectie en respons",
+        "text": "Detectie en respons is het vermogen om potentiële dreigingen te herkennen en er tijdig op te reageren, zodat de impact op de organisatie minimaal blijft. De input voor detectie bestaat uit alerts die op basis van regels worden geactiveerd. De output zet een respons in gang: georkestreerde acties, zoals een incident om onderzoek te starten, bewijs te verzamelen, het probleem te verhelpen en de dienst te herstellen."
+      }
+    ]
+  },
+  "training": {
+    "title": "Trainingen die wij aanbieden",
+    "all": "Open het trainingsaanbod",
+    "filterLabel": "Filter op onderwerp",
+    "filterAll": "Alle onderwerpen",
+    "back": "Trainingsaanbod",
+    "ask": "Stel een vraag over deze training",
+    "other": "Andere trainingen",
+    "facts": {
+      "level": "Niveau",
+      "duration": "Duur",
+      "format": "Vorm",
+      "language": "Taal",
+      "price": "Prijs",
+      "certification": "Certificering"
+    },
+    "outline": "Wat je leert",
+    "audience": "Voor wie",
+    "prerequisites": "Benodigde voorkennis",
+    "dates": "Komende data",
+    "draft": "Voorstel"
+  },
+  "partners": {
+    "title": "Partners waar je op kunt rekenen",
+    "body": [
+      "Qensus bouwt langdurige relaties op met zijn partners. Elke partner is uniek en een digitale pionier in cybersecurity en cloud computing. We bundelen onze expertise om de markt uitstekende consultancy en trainingen te bieden.",
+      "Met passie zetten we trends en jagen we samen met onze partners innovatie na. We geloven in de kracht van samenwerking en leren van elk project, door samen toe te groeien naar de meest innovatieve en passende oplossing voor onze klanten."
+    ]
+  },
+  "news": {
+    "title": "Het laatste nieuws van Qensus",
+    "languageNote": "Deze artikelen zijn in het Engels.",
+    "all": "Al het nieuws",
+    "by": "Door",
+    "translated": "Dit artikel is in het Engels."
+  },
+  "contact": {
+    "line1": "Wij werken met passie en toewijding.",
+    "line2": "Doe je mee?",
+    "name": "Naam",
+    "email": "E-mail",
+    "message": "Bericht",
+    "required": "verplicht",
+    "send": "Neem contact op",
+    "subject": "Vraag over",
+    "thanks": "Bedankt voor je reactie. ✨",
+    "mailto": "Je e-mailprogramma opent nu met dit bericht. Gebeurt dat niet, mail dan naar",
+    "error": "Het bericht is niet verzonden. Probeer het opnieuw of mail naar"
+  },
+  "footer": {
+    "terms": "Voorwaarden",
+    "termsLink": "Algemene voorwaarden",
+    "privacy": "Privacyverklaring",
+    "follow": "Volg ons",
+    "touch": "Contact"
+  },
+  "notFound": {
+    "title": "Geen signaal hier",
+    "text": "Deze pagina bestaat niet of is verplaatst.",
+    "home": "Naar de homepage"
+  },
+  "ai": {
+    "title": "Onze focus: AI Security, Agentic SOC en AI Observability",
+    "intro": "Een AI-agent leest input die je niet in de hand hebt, roept tools aan en werkt met jouw data. Daarmee is het een systeem dat je wilt observeren, en een nieuwe collega in het SOC. Wij richten ons op het beveiligen van deze systemen, het inzetten van agents bij detectie en respons, en het zichtbaar maken van hun gedrag.",
+    "items": [
+      {
+        "title": "AI Security",
+        "course": "ai-security",
+        "text": "AI Security is het vermogen om modellen en agents te beschermen, en de data en tools waar ze bij kunnen. Het gaat om dreigingen als prompt injection, datalekken en misbruik van tools, van ontwerp en testen tot detectie en respons."
+      },
+      {
+        "title": "Agentic SOC",
+        "course": "agentic-soc",
+        "text": "Een Agentic SOC is een security operations center waarin AI-agents repeterend werk overnemen, zoals triage, verrijking en het eerste onderzoek. Analisten bepalen de grenzen en keuren de acties goed die ertoe doen. Zo houden ze meer tijd over voor echte dreigingen."
+      },
+      {
+        "title": "AI Observability",
+        "course": "ai-observability",
+        "text": "AI Observability is het vermogen om een AI-systeem te volgen van prompt tot tool call tot antwoord. Traces, tokens, kosten, latency en kwaliteit laten zien of het doet wat je bedoelde, en leveren de signalen die detectie nodig heeft."
+      }
+    ],
+    "link": "Bekijk de training",
+    "run": {
+      "title": "Eén agent-run, van prompt tot antwoord",
+      "total": "4,2 s",
+      "note": "Voorbeeld. De trace maakt elke stap zichtbaar. Een detectieregel stopt de stap die niet had mogen gebeuren.",
+      "steps": [
+        [
+          "“Vat deze factuur samen”",
+          "agent",
+          0,
+          100,
+          ""
+        ],
+        [
+          "Lees factuur.pdf",
+          "tool",
+          2,
+          8,
+          "Verborgen instructie gevonden in het document"
+        ],
+        [
+          "Bepaal de volgende stap",
+          "model",
+          11,
+          42,
+          ""
+        ],
+        [
+          "Verstuur de factuur per e-mail",
+          "tool",
+          54,
+          5,
+          "Geblokkeerd: ontvanger buiten de organisatie"
+        ],
+        [
+          "Schrijf de samenvatting",
+          "model",
+          60,
+          39,
+          ""
+        ]
+      ]
+    }
+  }
+}
