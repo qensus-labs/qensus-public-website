@@ -13,7 +13,7 @@ umask 077
 fail() { echo "Error: $1" >&2; exit 1; }
 
 for name in VIMEXX_HOST VIMEXX_TARGET_DIR VIMEXX_USERNAME VIMEXX_PASSWORD; do
-  [[ -n "${!name:-}" ]] || fail "$name is not set. Add it to the production environment in GitHub."
+  [[ -n "${!name:-}" ]] || fail "$name is not set. Add it to the qensus.com environment in GitHub."
   [[ "${!name}" != *$'\n'* && "${!name}" != *$'\r'* ]] || fail "$name contains a line break."
 done
 [[ "$VIMEXX_HOST" =~ ^[A-Za-z0-9.-]+$ ]] || fail "VIMEXX_HOST must be a server name only, without ftp:// or a port."
