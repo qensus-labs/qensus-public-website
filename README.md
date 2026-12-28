@@ -71,23 +71,25 @@ This builds the site and checks every page: links and images resolve, translatio
 
 1. In DirectAdmin, make a separate FTP account that can reach only the folder of this website. Do not use your main login.
 2. In GitHub, open Settings > Environments and create `production`. Under deployment branches allow only `main`, and add yourself as required reviewer.
-3. In that environment, add two **secrets**: `VIMEXX_USERNAME` and `VIMEXX_PASSWORD`.
-4. In that environment, add two **variables**:
+3. In that environment, add four **secrets**:
+   - `VIMEXX_USERNAME` and `VIMEXX_PASSWORD`: the login of that FTP account.
    - `VIMEXX_HOST`: the server name from the email with your DirectAdmin details, without `https://` and `:2222`. It starts with `web0`. Use this name and not `ftp.qensus.com`, because it must match the TLS certificate of the server.
-   - `VIMEXX_TARGET_DIR`: the folder as the FTP account sees it, for example `/domains/test.qensus.com/public_html`, or `/` if the account starts in the website folder.
+   - `VIMEXX_TARGET_DIR`: the folder as the FTP account sees it, for example `/domains/test.qensus.com/public_html`.
 
 Or with the GitHub CLI, which asks for each secret without showing it:
 
     gh secret set VIMEXX_USERNAME --env production
     gh secret set VIMEXX_PASSWORD --env production
-    gh variable set VIMEXX_HOST --env production --body "server.example"
-    gh variable set VIMEXX_TARGET_DIR --env production --body "/domains/test.qensus.com/public_html"
+    gh secret set VIMEXX_HOST --env production
+    gh secret set VIMEXX_TARGET_DIR --env production
+
+The host and folder are secrets too, so they do not appear in logs. GitHub hides every secret value in logs, so do not use a folder of just `/`: every slash in the log would be hidden. Use the full path instead.
 
 `AUTO_DEPLOY` is a repository variable (Settings > Secrets and variables > Actions > Variables), not one of the environment.
 
 ### How the login is protected
 
-- Only the upload step of the deploy job receives the two secrets. The test job and pull requests never do.
+- Only the upload step of the deploy job receives the four secrets. The test job and pull requests never do.
 - `scripts/deploy.sh` passes the password through the environment and the username through a temporary file that only the runner can read. Neither is on a command line.
 - The script never prints the output of the FTP program, only its own messages. GitHub masks secrets in logs as well.
 - The connection must be encrypted and the certificate valid, otherwise the script stops before logging in.

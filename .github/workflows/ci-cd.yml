@@ -61,7 +61,7 @@ jobs:
       - name: Upload to Vimexx
         run: bash scripts/deploy.sh dist
         env:
-          VIMEXX_HOST: ${{ vars.VIMEXX_HOST }}
-          VIMEXX_TARGET_DIR: ${{ vars.VIMEXX_TARGET_DIR }}
+          VIMEXX_HOST: ${{ secrets.VIMEXX_HOST }}
+          VIMEXX_TARGET_DIR: ${{ secrets.VIMEXX_TARGET_DIR }}
           VIMEXX_USERNAME: ${{ secrets.VIMEXX_USERNAME }}
           VIMEXX_PASSWORD: ${{ secrets.VIMEXX_PASSWORD }}
