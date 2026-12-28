@@ -43,9 +43,9 @@ jobs:
       (github.event_name == 'push' && vars.AUTO_DEPLOY == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment: production
+    environment: qensus.com
     concurrency:
-      group: production
+      group: qensus.com
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

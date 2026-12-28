@@ -70,7 +70,7 @@ This builds the site and checks every page: links and images resolve, translatio
 ### Set up once
 
 1. In DirectAdmin, make a separate FTP account that can reach only the folder of this website. Do not use your main login.
-2. In GitHub, open Settings > Environments and create `production`. Under deployment branches allow only `main`, and add yourself as required reviewer.
+2. In GitHub, open Settings > Environments and create `qensus.com`. Under deployment branches allow only `main`, and add yourself as required reviewer.
 3. In that environment, add four **secrets**:
    - `VIMEXX_USERNAME` and `VIMEXX_PASSWORD`: the login of that FTP account.
    - `VIMEXX_HOST`: the server name from the email with your DirectAdmin details, without `https://` and `:2222`. It starts with `web0`. Use this name and not `ftp.qensus.com`, because it must match the TLS certificate of the server.
@@ -78,10 +78,10 @@ This builds the site and checks every page: links and images resolve, translatio
 
 Or with the GitHub CLI, which asks for each secret without showing it:
 
-    gh secret set VIMEXX_USERNAME --env production
-    gh secret set VIMEXX_PASSWORD --env production
-    gh secret set VIMEXX_HOST --env production
-    gh secret set VIMEXX_TARGET_DIR --env production
+    gh secret set VIMEXX_USERNAME --env qensus.com
+    gh secret set VIMEXX_PASSWORD --env qensus.com
+    gh secret set VIMEXX_HOST --env qensus.com
+    gh secret set VIMEXX_TARGET_DIR --env qensus.com
 
 The host and folder are secrets too, so they do not appear in logs. GitHub hides every secret value in logs, so do not use a folder of just `/`: every slash in the log would be hidden. Use the full path instead.
 
