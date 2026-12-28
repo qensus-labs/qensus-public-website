@@ -1,0 +1,34 @@
+{
+  "order": 3,
+  "topic": "AI",
+  "en": {
+    "title": "AI Observability",
+    "summary": "Learn how to follow an AI system from prompt to answer, so you can explain what it did, what it cost and where it went wrong.",
+    "outline": [
+      "Why a successful response does not mean a good answer",
+      "Tracing model calls, retrieval, tool calls and agents with OpenTelemetry",
+      "The OpenTelemetry conventions for generative AI and MCP, and how to deal with changes while they are in development",
+      "Tokens, cost, latency and errors: what to measure and when to alert",
+      "Measuring the quality of answers",
+      "Prompts and answers in your logs: privacy, retention and access",
+      "From trace to detection: using the same data for security"
+    ],
+    "audience": ["Platform engineers and SREs", "Developers who run AI applications in production"],
+    "prerequisites": ["Basic knowledge of metrics, logs and traces"]
+  },
+  "nl": {
+    "title": "AI Observability",
+    "summary": "Leer hoe je een AI-systeem volgt van prompt tot antwoord, zodat je kunt uitleggen wat het deed, wat het kostte en waar het misging.",
+    "outline": [
+      "Waarom een geslaagde respons nog geen goed antwoord is",
+      "Model calls, retrieval, tool calls en agents tracen met OpenTelemetry",
+      "De OpenTelemetry-conventies voor generatieve AI en MCP, en omgaan met wijzigingen zolang ze in ontwikkeling zijn",
+      "Tokens, kosten, latency en fouten: wat je meet en wanneer je alarmeert",
+      "De kwaliteit van antwoorden meten",
+      "Prompts en antwoorden in je logs: privacy, bewaartermijn en toegang",
+      "Van trace naar detectie: dezelfde data gebruiken voor security"
+    ],
+    "audience": ["Platform engineers en SRE’s", "Ontwikkelaars die AI-applicaties in productie draaien"],
+    "prerequisites": ["Basiskennis van metrics, logs en traces"]
+  }
+}

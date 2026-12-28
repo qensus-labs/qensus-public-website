@@ -1,0 +1,6 @@
+{
+  "order": 30,
+  "topic": "Cloud Native",
+  "en": { "title": "Cloud Native Observability", "summary": "Since 2016 using Prometheus as a reliable solution for monitoring systems and services. Nowadays we combine this with Otel delivering a fully vendor-neutral observability stack." },
+  "nl": { "title": "Cloud Native Observability", "summary": "Sinds 2016 gebruiken wij Prometheus als betrouwbare oplossing voor het monitoren van systemen en diensten. Tegenwoordig combineren we dit met OTel tot een volledig leveranciersonafhankelijke observability-stack." }
+}
