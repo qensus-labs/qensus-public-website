@@ -247,7 +247,7 @@ ${about(c)}
 <section class="partners" id="${c.id('partners')}"><div class="wrap split"><h2>${esc(t.partners.title)}</h2><div>${paras(t.partners.body)}</div></div>
 <div class="cubewrap">${cubePlay(c)}
 <ul class="cube">${t.partners.items.map(p => `<li class="${esc(p.size)}" data-face="${esc(p.face)}"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.link ? `<a href="${c.url(p.page, p.anchor)}">${esc(p.link)}</a>` : ''}</li>`).join('')}</ul></div></section>
-<section class="news" id="${c.id('news')}"><div class="wrap"><h2>${esc(t.news.title)}</h2>
+<section class="news latest" id="${c.id('news')}"><div class="wrap"><h2>${esc(t.news.title)}</h2>
 <div class="stories"><div class="first">${story(c, first, 'h3')}</div><ul>${rest.map(n => `<li>${story(c, n, 'h3')}</li>`).join('')}</ul></div>
 <a class="button" href="${c.url('news')}">${esc(t.news.all)}</a></div></section>
 ${contact(c)}` };
