@@ -163,7 +163,7 @@
     }
   },
   "partners": {
-    "title": "Communitypartners",
+    "title": "Community partners",
     "body": [
       "We bouwen langdurige relaties op met pioniers in cybersecurity en cloud. Samen vinden we de meest innovatieve oplossing die bij je past.",
       "Een beetje zoals het oplossen van die gekleurde kubus: elk stukje telt, en het helpt als je weet hoe je moet draaien."
@@ -174,63 +174,113 @@
         "size": "large",
         "text": "Geaccrediteerd partner. Alle zeven partneraccreditaties behaald.",
         "link": "Lees meer over de accreditatie",
-        "page": "elastic/partner-news-qensus-becomes-accredited-elastic-partner"
+        "page": "elastic/partner-news-qensus-becomes-accredited-elastic-partner",
+        "face": "elastic"
       },
       {
         "name": "Microsoft",
         "size": "large",
         "text": "Most Valuable Professional 2024 en Microsoft Certified Trainer.",
         "link": "Bekijk de Microsoft-training",
-        "page": "training/microsoft-security-operations"
+        "page": "training/microsoft-security-operations",
+        "face": "microsoft"
       },
       {
         "name": "Eduvision",
         "size": "large",
         "text": "Opleidingspartner, van Elastic en OpenTelemetry tot Kubernetes en Linux.",
         "link": "Bekijk de onderwerpen",
-        "anchor": "eduvision"
+        "anchor": "eduvision",
+        "face": "eduvision"
       },
       {
         "name": "CNCF",
         "size": "medium",
-        "text": "Moderne cloud-native stack"
+        "text": "Moderne cloud-native stack",
+        "face": "open"
       },
       {
         "name": "AGNT",
         "size": "medium",
-        "text": "Open source agentic stack"
+        "text": "Open source agentic stack",
+        "face": "open"
       },
       {
         "name": "OpenSSF",
         "size": "medium",
-        "text": "Security van open source"
+        "text": "Security van open source",
+        "face": "open"
       },
       {
         "name": "OpenCTI",
         "size": "medium",
-        "text": "Open source threat intelligence"
+        "text": "Open source threat intelligence",
+        "face": "open"
       },
       {
         "name": "ServiceNow",
         "size": "small",
-        "text": "Service- en securityworkflows"
+        "text": "Service- en securityworkflows",
+        "face": "tech"
       },
       {
         "name": "Splunk",
         "size": "small",
-        "text": "Security en observability"
+        "text": "Security en observability",
+        "face": "tech"
       },
       {
         "name": "ESET",
         "size": "small",
-        "text": "Endpointsecurity"
+        "text": "Endpointsecurity",
+        "face": "tech"
       },
       {
         "name": "ClickHouse",
         "size": "small",
-        "text": "Realtime analytics en observability"
+        "text": "Realtime analytics en observability",
+        "face": "tech"
       }
-    ]
+    ],
+    "cube": {
+      "hint": "Draai de kubus of kies een kant. Hussel hem, en los hem op.",
+      "facesLabel": "Kanten van de kubus",
+      "scramble": "Husselen",
+      "solve": "Oplossen",
+      "scrambled": "Gehusseld. Druk op Oplossen om elk stukje terug te zetten.",
+      "solved": "Opgelost. Elke partner staat weer op zijn eigen kant.",
+      "faces": [
+        [
+          "elastic",
+          "Elastic AlertZero"
+        ],
+        [
+          "microsoft",
+          "Microsoft Perception"
+        ],
+        [
+          "eduvision",
+          "Modern SIEM Training"
+        ],
+        [
+          "open",
+          "Open source"
+        ],
+        [
+          "tech",
+          "SecOps platforms"
+        ],
+        [
+          "qensus",
+          "Qensus"
+        ]
+      ],
+      "qensus": {
+        "name": "Qensus",
+        "text": "Mist er een stukje? We lossen graag samen de volgende puzzel op.",
+        "link": "Plan een gesprek"
+      }
+    }
   },
   "news": {
     "title": "Het laatste nieuws van Qensus",
