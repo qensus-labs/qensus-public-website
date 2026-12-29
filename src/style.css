@@ -32,7 +32,7 @@ main>section{padding-block:clamp(64px,9vw,128px)}
 .brand img{display:block}
 .navs,.navs ul{display:flex;align-items:center}
 .navs{gap:28px}
-.navs a{display:flex;align-items:center;min-height:44px;padding-inline:11px;text-decoration:none}
+.navs a{display:flex;align-items:center;min-height:44px;padding-inline:11px;text-decoration:none;white-space:nowrap}
 .navs a:hover{text-decoration:underline}
 .langs a{justify-content:center;min-width:44px}
 .langs [aria-current]{background:var(--amber);color:var(--black)}
@@ -258,7 +258,7 @@ form button{justify-self:start}
 .foot address{font-style:normal}
 .foot a{display:inline-block;padding-block:5px}
 
-@media(max-width:1000px){
+@media(max-width:1200px){
 .top .menu{display:inline-flex}
 .js .navs{display:none}
 .js .navs.open,.navs{position:absolute;inset:64px 0 auto;display:block;padding:8px clamp(18px,4vw,48px) 24px;background:var(--black)}
