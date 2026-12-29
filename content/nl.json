@@ -163,9 +163,73 @@
     }
   },
   "partners": {
-    "title": "Partners waar je op kunt rekenen",
+    "title": "Communitypartners",
     "body": [
-      "We bouwen langdurige relaties op met pioniers in cybersecurity en cloud. Samen vinden we de meest innovatieve oplossing die bij je past."
+      "We bouwen langdurige relaties op met pioniers in cybersecurity en cloud. Samen vinden we de meest innovatieve oplossing die bij je past.",
+      "Een beetje zoals het oplossen van die gekleurde kubus: elk stukje telt, en het helpt als je weet hoe je moet draaien."
+    ],
+    "items": [
+      {
+        "name": "Elastic",
+        "size": "large",
+        "text": "Geaccrediteerd partner. Alle zeven partneraccreditaties behaald.",
+        "link": "Lees meer over de accreditatie",
+        "page": "elastic/partner-news-qensus-becomes-accredited-elastic-partner"
+      },
+      {
+        "name": "Microsoft",
+        "size": "large",
+        "text": "Most Valuable Professional 2024 en Microsoft Certified Trainer.",
+        "link": "Bekijk de Microsoft-training",
+        "page": "training/microsoft-security-operations"
+      },
+      {
+        "name": "Eduvision",
+        "size": "large",
+        "text": "Opleidingspartner, van Elastic en OpenTelemetry tot Kubernetes en Linux.",
+        "link": "Bekijk de onderwerpen",
+        "anchor": "eduvision"
+      },
+      {
+        "name": "CNCF",
+        "size": "medium",
+        "text": "Moderne cloud-native stack"
+      },
+      {
+        "name": "AGNT",
+        "size": "medium",
+        "text": "Open source agentic stack"
+      },
+      {
+        "name": "OpenSSF",
+        "size": "medium",
+        "text": "Security van open source"
+      },
+      {
+        "name": "OpenCTI",
+        "size": "medium",
+        "text": "Open source threat intelligence"
+      },
+      {
+        "name": "ServiceNow",
+        "size": "small",
+        "text": "Service- en securityworkflows"
+      },
+      {
+        "name": "Splunk",
+        "size": "small",
+        "text": "Security en observability"
+      },
+      {
+        "name": "ESET",
+        "size": "small",
+        "text": "Endpointsecurity"
+      },
+      {
+        "name": "ClickHouse",
+        "size": "small",
+        "text": "Realtime analytics en observability"
+      }
     ]
   },
   "news": {

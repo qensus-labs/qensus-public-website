@@ -7,7 +7,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--black);color:var(--black);font:1.0625rem/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 ul{list-style:none}
-h1,h2,h3,.brand,.names{font-family:"Martian Mono",ui-monospace,monospace;font-stretch:75%;font-weight:400;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,.brand{font-family:"Martian Mono",ui-monospace,monospace;font-stretch:75%;font-weight:400;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:clamp(1.6rem,3.6vw,2.9rem)}
 h3{font-size:1.2rem;line-height:1.35}
 a{color:inherit;text-underline-offset:.2em}
@@ -119,7 +119,7 @@ main>section.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));pa
 .highlight p:first-child{font-weight:700}
 .highlight h3{font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.2}
 .highlight .button{margin-top:8px}
-.partner{margin:clamp(48px,7vw,96px) auto 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.partner{scroll-margin-top:88px;margin:clamp(48px,7vw,96px) auto 0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .partner div{background:var(--black);color:var(--white)}
 .partner h2{font-size:clamp(1.6rem,3vw,2.6rem);color:var(--amber)}
 .partner p:first-child,.partner p{font-weight:400;font-size:1.15rem;line-height:1.5}
@@ -191,10 +191,35 @@ mark{display:inline-block;padding:.25em .6em;background:var(--black);color:var(-
 .lists li{padding:10px 0;border-top:1px solid var(--black)}
 .detail p+.lists{margin-top:48px}
 
-/* partners */
-.names{display:flex;flex-wrap:wrap;gap:.1em .75em;margin-block:clamp(28px,4vw,56px);font-size:clamp(1.7rem,5.6vw,4.9rem);letter-spacing:-.05em}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,80px)}
-.cols p{margin:0}
+/* partners: stickers on a cube. Large, medium and small show how close the partnership is. */
+main>section.partners{padding-bottom:0}
+.partners .split{align-items:start}
+.partners .split p{font-size:1.2rem;line-height:1.5}
+.cube{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-top:clamp(36px,5vw,72px);padding:clamp(8px,1vw,14px);background:var(--black)}
+.cube li{display:flex;flex-direction:column;justify-content:flex-end;grid-column:span 3;padding:clamp(16px,2vw,32px);border-radius:clamp(8px,1vw,14px);color:var(--white)}
+.cube .large{grid-column:span 4;min-height:clamp(300px,31vw,460px)}
+.cube .medium{min-height:clamp(200px,20vw,300px)}
+.cube .small{min-height:clamp(96px,8vw,124px);padding-block:14px;justify-content:center}
+.cube h3{font-size:clamp(1.15rem,1.7vw,1.6rem);letter-spacing:-.05em}
+.cube .medium h3{font-size:clamp(1.7rem,3.3vw,3.2rem)}
+.cube .large h3{font-size:clamp(2.3rem,4.8vw,5rem);line-height:1.1}
+.cube p{margin-top:4px;font-size:1rem;line-height:1.35}
+.cube .medium p{margin-top:8px;font-size:1.15rem}
+.cube .large p{margin-top:10px;font-size:1.2rem;line-height:1.4}
+.cube a{align-self:flex-start;margin-top:12px;padding-block:8px;font-weight:700}
+.cube a:hover{text-decoration-thickness:3px}
+/* the six cube colors, then a darker blue, red, yellow, green and orange */
+.cube li:nth-child(11n+1){background:#ffd500;color:var(--black)}
+.cube li:nth-child(11n+2){background:#0046ad}
+.cube li:nth-child(11n+3){background:#009b48;color:var(--black)}
+.cube li:nth-child(11n+4){background:#fff;color:var(--black)}
+.cube li:nth-child(11n+5){background:#c41230}
+.cube li:nth-child(11n+6){background:#ff5800;color:var(--black)}
+.cube li:nth-child(11n+7){background:#00296b}
+.cube li:nth-child(11n+8){background:#6d0a1b}
+.cube li:nth-child(11n+9){background:#7a5f00}
+.cube li:nth-child(11n+10){background:#00532b}
+.cube li:nth-child(11n+11){background:#963300}
 
 /* news */
 .news{background:var(--black);color:var(--white)}
@@ -283,6 +308,12 @@ main>section.hero{padding-bottom:0}
 .stage>img{aspect-ratio:4/5;object-position:49% 50%}
 .controls button{margin-left:0}
 .hint{display:none}
+}
+@media(max-width:760px){
+.cube li:nth-child(n){grid-column:1/-1}
+.cube .large{min-height:230px}
+.cube .medium{min-height:140px}
+.cube .small{min-height:84px}
 }
 @media(max-width:520px){.stories li a{grid-template-columns:104px minmax(0,1fr);gap:14px}.foot .wrap{grid-template-columns:minmax(0,1fr)}.defenses{grid-template-columns:minmax(0,1fr)}.view li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
