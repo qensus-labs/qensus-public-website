@@ -1,5 +1,7 @@
 {
-  "order": 1,
+  "area": "security",
+  "trending": true,
+  "order": 2,
   "topic": "AI",
   "en": {
     "title": "AI Security",

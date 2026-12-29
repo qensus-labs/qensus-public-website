@@ -87,8 +87,8 @@ function context(lang, page) {
 }
 
 /* ---------- Markdown: headings, lists, quotes, code, images, links, bold, italic ---------- */
-function imageSize(name) {
-  const b = readFileSync(join(ROOT, 'content/news/images', name));
+function imageSize(name, dir = 'news/images') {
+  const b = readFileSync(join(ROOT, 'content', dir, name));
   if (b.toString('latin1', 12, 16) === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
   if (b.toString('latin1', 12, 16) === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
   if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
@@ -101,6 +101,7 @@ function imageSize(name) {
   return null;
 }
 const picture = (c, name, alt, eager) => { const s = imageSize(name); return `<img src="${c.asset('news/' + name)}" alt="${esc(alt)}"${s ? ` width="${s[0]}" height="${s[1]}"` : ''}${eager ? '' : ' loading="lazy"'}>`; };
+const photo = (c, name, alt) => { const s = imageSize(name, 'photos'); return `<img src="${c.asset('photos/' + name)}" alt="${esc(alt)}"${s ? ` width="${s[0]}" height="${s[1]}"` : ''} loading="lazy">`; };
 function inline(s) {
   const keep = [], hold = h => `\u0000${keep.push(h) - 1}\u0000`;
   s = esc(s).replace(/`([^`]+)`/g, (_, x) => hold(`<code>${x}</code>`))
@@ -133,26 +134,12 @@ function markdown(src, c) {
   return out.join('\n');
 }
 
-/* ---------- the signal drawn across the three services ---------- */
-const base = x => 118 + 13 * Math.sin(x / 61) + 9 * Math.sin(x / 23 + 1) + 5 * Math.sin(x / 9.1);
-const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s) - .5; };
-const noisy = x => base(x) + hash(x) * 11;
-const spike = x => x < 940 || x > 1075 ? 0 : -88 * Math.sin((x - 940) / 135 * Math.PI) * (.8 + hash(x + 7) * .5);
-function segment(n) {
-  const x0 = n * 400, xs = Array.from({ length: 101 }, (_, i) => x0 + i * 4);
-  const pts = f => xs.map(x => `${x - x0},${f(x).toFixed(1)}`).join(' ');
-  const band = n && `<polygon class="band" points="${pts(x => base(x) - 24)} ${xs.slice().reverse().map(x => `${x - x0},${(base(x) + 24).toFixed(1)}`).join(' ')}"/>`;
-  const hot = xs.filter(x => spike(x) < -20);
-  const breach = n === 2 ? `<polygon class="breach" points="${hot.map(x => `${x - x0},${Math.min(noisy(x) + spike(x), base(x) - 24).toFixed(1)}`).join(' ')} ${hot.slice().reverse().map(x => `${x - x0},${(base(x) - 24).toFixed(1)}`).join(' ')}"/>` : '';
-  return `<svg class="seg" viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">${band || ''}${breach}<polyline points="${pts(x => noisy(x) + (n === 2 ? spike(x) : 0))}"/></svg>`;
-}
-
 /* ---------- page parts ---------- */
 const brand = c => cfg.logo ? `<img src="${c.asset(cfg.logo)}" alt="Qensus" width="165" height="35">` : 'Qensus';
 
 function header(c) {
   const { t } = c;
-  const links = ['ai', 'about', 'services', 'training', 'partners', 'news', 'contact'].map(k => `<li><a href="${c.url('', k)}">${esc(t.nav[k])}</a></li>`).join('');
+  const links = ['attack', 'ai', 'about', 'services', 'training', 'news', 'contact'].map(k => `<li><a href="${c.url('', k)}">${esc(t.nav[k])}</a></li>`).join('');
   const langs = cfg.languages.map(l => `<li><a href="${c.url(c.page === '404' ? '' : c.page, '', l)}" lang="${l}" hreflang="${l}" title="${esc(text[l].languageName)}"${l === c.lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a></li>`).join('');
   return `<a class="skip" href="#${c.id('main')}">${esc(t.nav.skip)}</a>
 <header class="top"><div class="wrap">
@@ -174,8 +161,8 @@ function footer(c) {
 </div></footer>`;
 }
 
-const badge = (c, k) => k.draft ? ` <mark>${esc(c.t.training.draft)}</mark>` : '';
-const courseRow = (c, k, h) => `<li data-topic="${esc(k.topic)}"><a href="${c.url('training/' + k.slug)}"><${h}>${esc(k.text[c.lang].title)}${badge(c, k)}</${h}><p>${esc(k.text[c.lang].summary)}</p></a></li>`;
+const badge = (c, k) => k.trending ? ` <mark>${esc(c.t.training.trending)}</mark>` : '';
+const courseRow = (c, k, h) => `<li data-topic="${esc(k.topic)}"${k.area ? ` class="${esc(k.area)}"` : ''}><a href="${c.url('training/' + k.slug)}"><${h}>${esc(k.text[c.lang].title)}${badge(c, k)}</${h}><p>${esc(k.text[c.lang].summary)}</p></a></li>`;
 const paras = a => (a || []).map(p => `<p>${esc(p)}</p>`).join('');
 
 function contact(c, about = '') {
@@ -192,36 +179,61 @@ ${field('name', 'text', 'name')}${field('email', 'email', 'email')}${field('mess
 }
 
 /* ---------- pages ---------- */
-function focus(c) {
-  const a = c.t.ai, r = a.run;
-  const step = ([name, kind, x, w, alert]) => `<li${alert ? ' class="alert"' : ''}><span>${esc(name)} <small>${esc(kind)}</small></span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect x="${+x}" width="${+w}" height="10"/></svg>${alert ? `<strong>${esc(alert)}</strong>` : ''}</li>`;
-  return `<section class="ai" id="${c.id('ai')}"><div class="wrap"><div class="split"><h2>${esc(a.title)}</h2><p>${esc(a.intro)}</p></div>
-<figure class="run"><figcaption><span>${esc(r.title)}</span><span>${esc(r.total)}</span></figcaption><ol>${r.steps.map(step).join('')}</ol><p>${esc(r.note)}</p></figure>
-<div class="areas">${a.items.map(i => `<article><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>${courses.some(k => k.slug === i.course) ? `<a href="${c.url('training/' + i.course)}">${esc(a.link)}<span class="vh">: ${esc(i.title)}</span></a>` : ''}</article>`).join('')}</div></div></section>`;
+// "Attack the agent": the texts travel in data-text, src/main.js runs the simulation.
+function attack(c) {
+  const a = c.t.attack;
+  return `<section class="attack" id="${c.id('attack')}" data-text="${esc(JSON.stringify({ ...a.s, run: a.run, again: a.again }))}"><div class="wrap">
+<div class="head"><h2>${esc(a.title)}</h2><p>${esc(a.intro)}</p></div>
+<div class="lab"><div class="paper"><p class="supplier"><b>${esc(a.supplier)}</b><span>${esc(a.invoice)} 2026-114</span></p>
+<ul>${a.lines.map(l => `<li><span>${esc(l[0])}</span><span>${esc(l[1])}</span></li>`).join('')}<li><b>${esc(a.total)}</b><b>${esc(a.sum)}</b></li></ul>
+<label for="${c.id('payload')}">${esc(a.note)}</label><textarea id="${c.id('payload')}" rows="4" maxlength="240">${esc(a.presets[1][1])}</textarea>
+<fieldset class="presets"><legend>${esc(a.presetsLabel)}</legend>${a.presets.map(p => `<button type="button" data-payload="${esc(p[1])}">${esc(p[0])}</button>`).join('')}</fieldset></div>
+<div class="board"><fieldset class="defenses"><legend>${esc(a.defLabel)}</legend>${a.defs.map(d => `<label class="${d[0]}"><input type="checkbox" name="${d[0]}"><span><b>${esc(d[1])}</b><small>${esc(d[2])}</small></span></label>`).join('')}</fieldset>
+<button type="button" class="go">${esc(a.run)}</button>
+<div class="view"><h3>${esc(a.traceTitle)}</h3><ol></ol><p class="verdict" role="status">${esc(a.empty)}</p><a class="button" href="#${c.id('contact')}" hidden>${esc(a.cta)}</a></div></div></div>
+<p class="fine">${esc(a.note2)}</p></div></section>`;
+}
+
+// The three petals of the Qensus symbol, one for each focus area.
+const petals = {
+  security: '<path transform="translate(-34 -12)" d="M131.76,189.73c-29.68-29.68-40-27.41-46.11-21.26s-8.43,16.43,21.25,46.11c19.29,19.29,30.39,25.08,37.48,25.08a11.71,11.71,0,0,0,8.63-3.83c6.14-6.14,8.42-16.42-21.25-46.1Z"/>',
+  soc: '<path transform="translate(-100 14)" d="M185.25,130.83c-8.7,0-17.58,5.66-17.58,47.63s8.88,47.63,17.58,47.63,17.57-5.66,17.57-47.63S193.94,130.83,185.25,130.83Z"/>',
+  observability: '<path transform="translate(-166 -12)" d="M259.69,171.61a170.25,170.25,0,0,0-21,18.12c-29.66,29.67-27.39,40-21.25,46.1a11.71,11.71,0,0,0,8.63,3.83c7.09,0,18.19-5.79,37.48-25.08,29.68-29.68,27.4-40,21.26-46.1C276.3,159.92,264.23,168.41,259.69,171.61Z"/>'
+};
+const focus = c => `<section class="focus" id="${c.id('ai')}"><h2 class="vh">${esc(c.t.ai.title)}</h2>${c.t.ai.items.map(i => `<article class="${i.key}"><svg viewBox="0 140 170 105" aria-hidden="true">${petals[i.key]}</svg><h3>${esc(i.title)}</h3><p>${esc(i.text)}</p>${courses.some(k => k.slug === i.course) ? `<a href="${c.url('training/' + i.course)}">${esc(c.t.ai.link)}<span class="vh">: ${esc(i.title)}</span></a>` : ''}</article>`).join('')}</section>`;
+
+function about(c) {
+  const a = c.t.about;
+  return `<section class="stage" id="${c.id('about')}"><div class="wrap split"><h2 lang="en">${esc(a.tagline)}</h2><p>${esc(a.lead)}</p></div>
+${photo(c, 'stage.webp', a.alt.stage)}
+<div class="wrap highlight">${photo(c, 'one-conference.webp', a.highlight.alt)}<div><p>${esc(a.highlight.event)}</p><h3 lang="en">${esc(a.highlight.title)}</h3><p>${esc(a.highlight.text)}</p><a class="button" href="${esc(a.highlight.url)}" rel="noopener">${esc(a.highlight.link)}</a></div></div>
+<div class="wrap talks">${photo(c, 'meetup.webp', a.alt.meetup)}${photo(c, 'audience.webp', a.alt.audience)}<ul>${a.talks.map(k => `<li><h3 lang="en">${esc(k[0])}</h3><p>${esc(k[1])}</p></li>`).join('')}</ul></div></section>
+<section class="proof"><div class="wrap"><dl class="facts">${a.facts.map(f => `<div><dt>${esc(f[1])}</dt><dd>${esc(f[0])}</dd></div>`).join('')}</dl>
+<h2>${esc(a.proofTitle)}</h2><ul class="cases">${a.proof.map(p => `<li><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></li>`).join('')}</ul><p>${esc(a.clients)}</p>
+<div class="person">${photo(c, 'arnold.webp', a.alt.arnold)}${photo(c, 'mvp.webp', a.alt.mvp)}<div><h2>${esc(a.personTitle)}</h2><p>${esc(a.person)}</p><h3>${esc(a.projects)}</h3><ul class="projects">${cfg.projects.map(p => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a></li>`).join('')}</ul></div></div></div></section>`;
+}
+
+function trainingPartner(c) {
+  const p = c.t.training.partner;
+  return `<div class="wrap highlight partner">${photo(c, 'trainer.webp', p.alt)}<div><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><ul>${p.topics.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="button" href="${esc(p.url)}" rel="noopener">${esc(p.link)}</a></div></div>`;
 }
 
 function home(c) {
   const { t } = c, h = t.hero, [first, ...rest] = news.slice(0, 6);
   return { title: t.meta.homeTitle, description: t.meta.homeDescription, body: `
-<section class="hero" data-normal="${esc(h.normal)}" data-detected="${esc(h.detected)}" data-restored="${esc(h.restored)}">
-<h1 class="wrap">${esc(h.line1)}<br><span lang="en">${esc(h.line2)}</span></h1>
-<canvas aria-hidden="true"></canvas>
-<div class="wrap controls"><p class="state" role="status">${esc(h.normal)}</p><p class="hint">${esc(h.hint)}</p><button type="button">${esc(h.button)}</button></div>
-</section>
+<section class="hero"><div class="wrap"><h1>${esc(h.title)}</h1><div class="pitch"><p>${esc(h.text)}</p><p class="actions"><a class="button" href="#${c.id('contact')}">${esc(h.call)}</a><a class="button line" href="#${c.id('attack')}">${esc(h.demo)}</a></p></div></div>${photo(c, 'hiker.webp', '').replace(' loading="lazy"', '')}</section>
+${attack(c)}
 ${focus(c)}
-<section class="about" id="${c.id('about')}"><div class="wrap">
-<p class="lead">${esc(t.about.lead)}</p>
-<div class="split"><div>${paras(t.about.body)}</div>
-<ul class="projects">${cfg.projects.map(p => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.name)}</a></li>`).join('')}</ul></div>
-</div></section>
+${about(c)}
 <section class="services" id="${c.id('services')}"><div class="wrap split"><h2>${esc(t.services.title)}</h2><p>${esc(t.services.intro)}</p></div>
-<div class="flow">${t.services.items.map((s, i) => `<article>${segment(i)}<h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('')}</div></section>
-<section class="training" id="${c.id('training')}"><div class="wrap"><h2>${esc(t.training.title)}</h2>
+<div class="signal" data-normal="${esc(h.normal)}" data-detected="${esc(h.detected)}" data-restored="${esc(h.restored)}"><canvas aria-hidden="true"></canvas>
+<div class="wrap controls"><p class="state" role="status">${esc(h.normal)}</p><p class="hint">${esc(h.hint)}</p><button type="button">${esc(h.button)}</button></div></div>
+<div class="wrap flow">${t.services.items.map(s => `<article><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('')}</div></section>
+<section class="training" id="${c.id('training')}"><div class="wrap withphoto"><div><h2>${esc(t.training.title)}</h2>
 <ul class="courses">${courses.slice(0, 6).map(k => courseRow(c, k, 'h3')).join('')}</ul>
-<a class="button" href="${c.url('training')}">${esc(t.training.all)}</a></div></section>
+<a class="button" href="${c.url('training')}">${esc(t.training.all)}</a></div>${photo(c, 'speaking.webp', t.about.alt.speaking)}</div>${trainingPartner(c)}</section>
 <section class="partners" id="${c.id('partners')}"><div class="wrap"><h2>${esc(t.partners.title)}</h2>
-<ul class="names">${cfg.partners.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-<div class="cols">${paras(t.partners.body)}</div></div></section>
+<ul class="names">${cfg.partners.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${paras(t.partners.body)}</div></section>
 <section class="news" id="${c.id('news')}"><div class="wrap"><h2>${esc(t.news.title)}</h2>
 <div class="stories"><div class="first">${story(c, first, 'h3')}</div><ul>${rest.map(n => `<li>${story(c, n, 'h3')}</li>`).join('')}</ul></div>
 <a class="button" href="${c.url('news')}">${esc(t.news.all)}</a></div></section>
@@ -259,7 +271,7 @@ function catalog(c) {
   return { title: `${c.t.meta.trainingTitle} | Qensus`, description: courses.map(k => k.text[c.lang].title).join(', '), body: `
 <section class="training catalog"><div class="wrap"><h1>${esc(t.title)}</h1>
 <div class="filters" role="group" aria-label="${esc(t.filterLabel)}" hidden><button type="button" aria-pressed="true" data-filter="">${esc(t.filterAll)}</button>${topics.map(x => `<button type="button" aria-pressed="false" data-filter="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-<ul class="courses">${courses.map(k => courseRow(c, k, 'h2')).join('')}</ul></div></section>${contact(c)}` };
+<ul class="courses">${courses.map(k => courseRow(c, k, 'h2')).join('')}</ul></div>${trainingPartner(c)}</section>${contact(c)}` };
 }
 
 function course(c, k) {
@@ -268,7 +280,7 @@ function course(c, k) {
   const lists = ['outline', 'audience', 'prerequisites', 'dates'].filter(f => x[f]?.length).map(f => `<section><h2>${esc(t[f])}</h2><ul>${x[f].map(i => `<li>${esc(i)}</li>`).join('')}</ul></section>`).join('');
   const others = courses.filter(o => o !== k).sort((a, b) => (b.topic === k.topic) - (a.topic === k.topic)).slice(0, 3);
   return { title: `${x.title} | Qensus`, description: x.summary, body: `
-<section class="course"><div class="wrap"><a class="back" href="${c.url('training')}">${esc(t.back)}</a>
+<section class="course ${esc(k.area || '')}"><div class="wrap"><a class="back" href="${c.url('training')}">${esc(t.back)}</a>
 <h1>${esc(x.title)}${badge(c, k)}</h1><p class="lead">${esc(x.summary)}</p>
 ${facts ? `<dl>${facts}</dl>` : ''}<a class="button" href="#${c.id('contact')}">${esc(t.ask)}</a></div></section>
 ${x.body?.length || lists ? `<section class="detail"><div class="wrap">${paras(x.body)}<div class="lists">${lists}</div></div></section>` : ''}
@@ -290,10 +302,11 @@ if (PREVIEW) {
     return `<div class="page" id="${pageId(l, page)}" lang="${l}" data-title="${esc(p.title)}"${l === DEF && !page ? '' : ' hidden'}>${frame(c, p)}</div>`; })).join('\n');
   rmSync(join(ROOT, 'preview'), { recursive: true, force: true });
   cpSync(join(ROOT, 'content/news/images'), join(ROOT, 'preview/news'), { recursive: true });
+  cpSync(join(ROOT, 'content/photos'), join(ROOT, 'preview/photos'), { recursive: true });
   if (cfg.logo) cpSync(join(ROOT, 'src', cfg.logo), join(ROOT, 'preview', cfg.logo));
   writeFileSync(join(ROOT, 'preview/index.html'), `<!DOCTYPE html>
-<html lang="${DEF}"><head><meta charset="utf-8"><title>Qensus website demo</title>
-<meta name="claude:search" content="Demo of the static, multilingual Qensus company website. Visitors disturb a live signal in the hero, read about services, browse the training catalog and switch between English and Dutch. Amber, black, light grey and blue-grey with large monospace headlines.">
+<html lang="${DEF}"><head><meta charset="utf-8"><title>Qensus website proposal</title>
+<meta name="claude:search" content="Demo of the static, multilingual Qensus company website. Visitors attack a simulated AI agent, disturb a live signal, read about AI Security, Agentic SOC and AI Observability, browse trainings and news and switch between English and Dutch. Amber with coral, violet and cyan, and large monospace headlines.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>
 ${all}
 <script>${read('src/main.js')}</script><script>${read('src/preview.js')}</script></body></html>`);
@@ -304,6 +317,7 @@ ${all}
   mkdirSync(join(out, 'assets'), { recursive: true });
   cpSync(join(ROOT, 'src/fonts'), join(out, 'assets/fonts'), { recursive: true });
   cpSync(join(ROOT, 'content/news/images'), join(out, 'assets/news'), { recursive: true });
+  cpSync(join(ROOT, 'content/photos'), join(out, 'assets/photos'), { recursive: true });
   if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), out, { recursive: true });
   if (cfg.logo) cpSync(join(ROOT, 'src', cfg.logo), join(out, 'assets', cfg.logo));
   const stamp = {};
