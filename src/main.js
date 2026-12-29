@@ -89,6 +89,128 @@
     box.addEventListener('input', mark); mark();
   }
 
+  /* Partner cube: a 3x3x3 cube in CSS 3D. Each face is one group of partners, and the list beside the cube
+     shows the face in front. Scramble turns outer layers, Solve turns them back in reverse. Without 3D
+     support, or for visitors who prefer less motion, the partner list stays as it is. */
+  const flat = still || !CSS.supports('transform-style', 'preserve-3d');
+  for (const play of flat ? [] : all('.cubeplay')) {
+    const wrap = play.parentElement, list = wrap.querySelector('ul.cube'), cube = play.querySelector('.cube3');
+    const view = play.querySelector('.cubeview'), status = play.querySelector('.cubestatus'), you = play.querySelector('.cubeyou');
+    const scramble = play.querySelector('.scramble'), solve = play.querySelector('.solve');
+    const buttons = all('.cubefaces button', play), keys = buttons.map(b => b.dataset.face);
+    // 3x3 matrices as rows. Axes as in CSS: x to the right, y down, z toward the viewer.
+    const rot = (axis, deg) => {
+      const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+      return axis === 0 ? [[1, 0, 0], [0, c, -s], [0, s, c]] : axis === 1 ? [[c, 0, s], [0, 1, 0], [-s, 0, c]] : [[c, -s, 0], [s, c, 0], [0, 0, 1]];
+    };
+    const mul = (a, b) => a.map(row => [0, 1, 2].map(j => row[0] * b[0][j] + row[1] * b[1][j] + row[2] * b[2][j]));
+    const apply = (m, v) => m.map(row => row[0] * v[0] + row[1] * v[1] + row[2] * v[2]);
+    const flip = m => [0, 1, 2].map(i => [m[0][i], m[1][i], m[2][i]]);
+    const css = (m, t = [0, 0, 0]) => `matrix3d(${m[0][0]},${m[1][0]},${m[2][0]},0,${m[0][1]},${m[1][1]},${m[2][1]},0,${m[0][2]},${m[1][2]},${m[2][2]},0,${t[0]},${t[1]},${t[2]},1)`;
+    // The faces in the order of the buttons: front, right, back, left, top, bottom. TO_FRONT turns a face to the viewer.
+    const SIDES = ['front', 'right', 'back', 'left', 'top', 'bottom'];
+    const NORMALS = [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, -1, 0], [0, 1, 0]];
+    const TO_FRONT = [rot(1, 0), rot(1, -90), rot(1, 180), rot(1, 90), rot(0, -90), rot(0, 90)];
+    const TILT = mul(rot(0, -22), rot(1, -30));
+    // 26 pieces with six stickers each. A sticker on the outside takes the color of its face; a center shows the name.
+    const pieces = [];
+    for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+      if (!x && !y && !z) continue;
+      const el = document.createElement('div'), home = [x, y, z];
+      el.className = 'cubie';
+      SIDES.forEach((side, f) => {
+        const sticker = document.createElement('i');
+        sticker.className = side;
+        if (NORMALS[f].every((v, i) => !v || v === home[i])) {
+          sticker.classList.add(`f${f}`);
+          if (home.filter(Boolean).length === 1) sticker.append(Object.assign(document.createElement('b'), { textContent: buttons[f].textContent }));
+        }
+        el.append(sticker);
+      });
+      cube.append(el);
+      pieces.push({ el, home, m: rot(0, 0) });
+    }
+    let S = 0, O = TILT, busy = false;
+    const place = (q, m = q.m) => { q.el.style.transform = css(m, apply(m, q.home).map(v => v * S)); };
+    const size = () => { S = cube.offsetWidth / 3; cube.style.setProperty('--s', `${S}px`); pieces.forEach(q => place(q)); };
+    const orient = m => { O = m; cube.style.transform = css(O); };
+    const show = f => {
+      const key = keys[f];
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === f));
+      for (const li of list.children) li.hidden = li.dataset.face !== key;
+      list.hidden = key === 'you';
+      you.hidden = key !== 'you';
+    };
+    const face = f => { orient(mul(TILT, TO_FRONT[f])); show(f); };
+    buttons.forEach((b, i) => b.addEventListener('click', () => face(i)));
+
+    // Drag to turn the cube. Touch turns it sideways only, so the page still scrolls.
+    let drag = null;
+    view.addEventListener('pointerdown', e => {
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, both: e.pointerType === 'mouse' };
+      view.setPointerCapture(e.pointerId);
+      play.classList.add('dragging');
+    });
+    view.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.x = e.clientX; drag.y = e.clientY;
+      let m = mul(rot(1, dx * .5), O);
+      if (drag.both) m = mul(rot(0, -dy * .5), m);
+      orient(m);
+    });
+    // On release, the face closest to the viewer comes to the front.
+    const drop = () => {
+      if (!drag) return;
+      drag = null;
+      play.classList.remove('dragging');
+      const toward = NORMALS.map(n => apply(mul(flip(TILT), O), n)[2]);
+      face(toward.indexOf(Math.max(...toward)));
+    };
+    view.addEventListener('pointerup', drop);
+    view.addEventListener('pointercancel', drop);
+
+    // Turn one outer layer a quarter, with an animation.
+    const turn = (axis, layer, dir) => new Promise(done => {
+      const moving = pieces.filter(q => Math.round(apply(q.m, q.home)[axis]) === layer), start = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - start) / 170), eased = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, r = rot(axis, dir * 90 * eased);
+        moving.forEach(q => place(q, mul(r, q.m)));
+        if (k < 1) return requestAnimationFrame(step);
+        const quarter = rot(axis, dir * 90);
+        moving.forEach(q => { q.m = mul(quarter, q.m).map(row => row.map(Math.round)); place(q); });
+        done();
+      };
+      requestAnimationFrame(step);
+    });
+    const moves = [];
+    const lock = on => { busy = on; scramble.disabled = on; solve.disabled = on || !moves.length; };
+    scramble.addEventListener('click', async () => {
+      if (busy) return;
+      lock(true); status.textContent = '';
+      for (let i = 0, last = -1; i < 16; i++) {
+        let axis, layer;
+        do { axis = Math.floor(Math.random() * 3); layer = Math.random() < .5 ? -1 : 1; } while (axis * 2 + (layer + 1) / 2 === last);
+        last = axis * 2 + (layer + 1) / 2;
+        const dir = Math.random() < .5 ? -1 : 1;
+        moves.push([axis, layer, dir]);
+        await turn(axis, layer, dir);
+      }
+      lock(false); status.textContent = play.dataset.scrambled;
+    });
+    solve.addEventListener('click', async () => {
+      if (busy) return;
+      lock(true); status.textContent = '';
+      while (moves.length) { const [axis, layer, dir] = moves.pop(); await turn(axis, layer, -dir); }
+      lock(false); status.textContent = play.dataset.solved;
+    });
+
+    play.hidden = false;
+    wrap.classList.add('interactive');
+    new ResizeObserver(size).observe(cube);
+    size(); face(0);
+  }
+
   /* A live signal with a threshold band. Pointer movement disturbs it,
      the detector marks what leaves the band, the response dampens it. */
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

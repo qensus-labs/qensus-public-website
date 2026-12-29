@@ -174,63 +174,113 @@
         "size": "large",
         "text": "Accredited partner. All seven partner accreditations completed.",
         "link": "Read about the accreditation",
-        "page": "elastic/partner-news-qensus-becomes-accredited-elastic-partner"
+        "page": "elastic/partner-news-qensus-becomes-accredited-elastic-partner",
+        "face": "elastic"
       },
       {
         "name": "Microsoft",
         "size": "large",
         "text": "Most Valuable Professional 2024 and Microsoft Certified Trainer.",
         "link": "View the Microsoft training",
-        "page": "training/microsoft-security-operations"
+        "page": "training/microsoft-security-operations",
+        "face": "microsoft"
       },
       {
         "name": "Eduvision",
         "size": "large",
         "text": "Training partner, from Elastic and OpenTelemetry to Kubernetes and Linux.",
         "link": "View the topics",
-        "anchor": "eduvision"
+        "anchor": "eduvision",
+        "face": "eduvision"
       },
       {
         "name": "CNCF",
         "size": "medium",
-        "text": "Modern Cloud-native Stack"
+        "text": "Modern Cloud-native Stack",
+        "face": "open"
       },
       {
         "name": "AGNT",
         "size": "medium",
-        "text": "Open source Agentic Stack"
+        "text": "Open source Agentic Stack",
+        "face": "open"
       },
       {
         "name": "OpenSSF",
         "size": "medium",
-        "text": "Open source security"
+        "text": "Open source security",
+        "face": "open"
       },
       {
         "name": "OpenCTI",
         "size": "medium",
-        "text": "Open source threat intelligence"
+        "text": "Open source threat intelligence",
+        "face": "open"
       },
       {
         "name": "ServiceNow",
         "size": "small",
-        "text": "Service and security workflows"
+        "text": "Service and security workflows",
+        "face": "tech"
       },
       {
         "name": "Splunk",
         "size": "small",
-        "text": "Security and observability"
+        "text": "Security and observability",
+        "face": "tech"
       },
       {
         "name": "ESET",
         "size": "small",
-        "text": "Endpoint security"
+        "text": "Endpoint security",
+        "face": "tech"
       },
       {
         "name": "ClickHouse",
         "size": "small",
-        "text": "Real-time analytics and observability"
+        "text": "Real-time analytics and observability",
+        "face": "tech"
       }
-    ]
+    ],
+    "cube": {
+      "hint": "Drag the cube or pick a face. Scramble it, then solve it.",
+      "facesLabel": "Faces of the cube",
+      "scramble": "Scramble",
+      "solve": "Solve",
+      "scrambled": "Scrambled. Press Solve to put every piece back.",
+      "solved": "Solved. Every partner is back on its own face.",
+      "faces": [
+        [
+          "elastic",
+          "Elastic"
+        ],
+        [
+          "microsoft",
+          "Microsoft"
+        ],
+        [
+          "eduvision",
+          "Eduvision"
+        ],
+        [
+          "open",
+          "Open source"
+        ],
+        [
+          "tech",
+          "Technology"
+        ],
+        [
+          "you",
+          "You?"
+        ]
+      ],
+      "you": {
+        "name": "Your company?",
+        "text": "Missing a piece? We like to solve the next puzzle together.",
+        "link": "Book a call"
+      }
+    }
   },
   "news": {
     "title": "The latest news from Qensus",

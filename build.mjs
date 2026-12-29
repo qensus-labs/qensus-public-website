@@ -218,6 +218,18 @@ function trainingPartner(c) {
   return `<div class="wrap highlight partner" id="${c.id('eduvision')}">${photo(c, 'trainer.webp', p.alt)}<div><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><ul>${p.topics.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="button" href="${esc(p.url)}" rel="noopener">${esc(p.link)}</a></div></div>`;
 }
 
+// The interactive partner cube. Hidden until src/main.js builds the 3D cube; without it, the list below is the partner section.
+// The faces are, in order: front, right, back, left, top and bottom.
+function cubePlay(c) {
+  const k = c.t.partners.cube;
+  return `<div class="cubeplay" hidden data-scrambled="${esc(k.scrambled)}" data-solved="${esc(k.solved)}">
+<div class="cubeview" aria-hidden="true"><div class="cubetilt"><div class="cube3"></div></div></div>
+<div class="cubectl"><p>${esc(k.hint)}</p><div class="cubefaces" role="group" aria-label="${esc(k.facesLabel)}">${k.faces.map(([key, name]) => `<button type="button" data-face="${esc(key)}" aria-pressed="false">${esc(name)}</button>`).join('')}</div>
+<p class="cubemoves"><button type="button" class="scramble">${esc(k.scramble)}</button><button type="button" class="solve" disabled>${esc(k.solve)}</button></p><p class="cubestatus" role="status"></p></div>
+<div class="cubeyou" data-face="you"><h3>${esc(k.you.name)}</h3><p>${esc(k.you.text)}</p><a href="#${c.id('contact')}">${esc(k.you.link)}</a></div>
+</div>`;
+}
+
 function home(c) {
   const { t } = c, h = t.hero, [first, ...rest] = news.slice(0, 6);
   return { title: t.meta.homeTitle, description: t.meta.homeDescription, body: `
@@ -233,7 +245,8 @@ ${about(c)}
 <ul class="courses">${courses.slice(0, 6).map(k => courseRow(c, k, 'h3')).join('')}</ul>
 <a class="button" href="${c.url('training')}">${esc(t.training.all)}</a></div>${photo(c, 'speaking.webp', t.about.alt.speaking)}</div>${trainingPartner(c)}</section>
 <section class="partners" id="${c.id('partners')}"><div class="wrap split"><h2>${esc(t.partners.title)}</h2><div>${paras(t.partners.body)}</div></div>
-<ul class="cube">${t.partners.items.map(p => `<li class="${esc(p.size)}"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.link ? `<a href="${c.url(p.page, p.anchor)}">${esc(p.link)}</a>` : ''}</li>`).join('')}</ul></section>
+<div class="cubewrap">${cubePlay(c)}
+<ul class="cube">${t.partners.items.map(p => `<li class="${esc(p.size)}" data-face="${esc(p.face)}"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.link ? `<a href="${c.url(p.page, p.anchor)}">${esc(p.link)}</a>` : ''}</li>`).join('')}</ul></div></section>
 <section class="news" id="${c.id('news')}"><div class="wrap"><h2>${esc(t.news.title)}</h2>
 <div class="stories"><div class="first">${story(c, first, 'h3')}</div><ul>${rest.map(n => `<li>${story(c, n, 'h3')}</li>`).join('')}</ul></div>
 <a class="button" href="${c.url('news')}">${esc(t.news.all)}</a></div></section>

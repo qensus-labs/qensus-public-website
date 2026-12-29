@@ -41,6 +41,8 @@ Add `content/pages/<name>.md` with a `title` (and optionally a `description`) be
 
 Partners are under `partners.items` in `content/<language>.json`, with a `name` and a `text`. `size` is `large`, `medium` or `small` and shows how close the partnership is. For a link, add `link` (the text) and `page` (a page of this site) or `anchor` (a part of the homepage). Colors follow the order; from the twelfth partner on they repeat.
 
+The partners also form an interactive cube, built by `src/main.js`. `face` puts a partner on one of its six faces: `elastic`, `microsoft`, `eduvision`, `open`, `tech` or `you`. The faces, their order (front, right, back, left, top, bottom) and the cube's texts are under `partners.cube`. Visitors who prefer less motion, and browsers without 3D, see the partner blocks instead.
+
 ## Add a language
 
 1. Copy `content/en.json` to, for example, `content/de.json` and translate it.
