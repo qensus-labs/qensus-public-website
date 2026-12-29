@@ -139,7 +139,7 @@ const brand = c => cfg.logo ? `<img src="${c.asset(cfg.logo)}" alt="Qensus" widt
 
 function header(c) {
   const { t } = c;
-  const links = ['attack', 'ai', 'about', 'services', 'training', 'news', 'contact'].map(k => `<li><a href="${c.url('', k)}">${esc(t.nav[k])}</a></li>`).join('');
+  const links = ['attack', 'ai', 'about', 'services', 'training', 'partners', 'news', 'contact'].map(k => `<li><a href="${c.url('', k)}">${esc(t.nav[k])}</a></li>`).join('');
   const langs = cfg.languages.map(l => `<li><a href="${c.url(c.page === '404' ? '' : c.page, '', l)}" lang="${l}" hreflang="${l}" title="${esc(text[l].languageName)}"${l === c.lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a></li>`).join('');
   return `<a class="skip" href="#${c.id('main')}">${esc(t.nav.skip)}</a>
 <header class="top"><div class="wrap">

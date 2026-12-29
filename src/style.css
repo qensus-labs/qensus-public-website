@@ -133,7 +133,8 @@ main>section.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));pa
 .talks li{padding-top:18px;border-top:1px solid #777}
 .talks h3{font-size:clamp(1.15rem,1.7vw,1.45rem);color:var(--amber)}
 .talks p{margin-top:8px}
-.proof,.partners,.detail{background:var(--light)}
+.proof,.detail{background:var(--light)}
+.partners{background:var(--black);color:var(--white)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:clamp(56px,8vw,112px)}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .facts dd{font:400 clamp(2.2rem,5vw,4.4rem)/1.1 "Martian Mono",monospace;font-stretch:75%;letter-spacing:-.05em}
