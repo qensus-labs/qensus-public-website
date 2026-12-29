@@ -12,7 +12,9 @@ There is no file watcher: stop and rerun after a change.
 
 1. Copy `content/courses/_example-course.json` to `content/courses/<name>.json`. The file name becomes the address: `/training/<name>/`.
 2. Fill in `en` and `nl`. Only `topic`, and the English `title` and `summary`, are required. Fields you leave out do not appear on the page.
-3. Remove `"draft": true` and build. Drafts stay out of `dist/`; `npm run dev` and the preview show them with a label.
+3. Remove `"draft": true` and build. Drafts stay out of `dist/`; `npm run dev` and the preview do show them.
+
+Set `"trending": true` to give a course the Trending label.
 
 The AI section on the homepage links to `ai-security`, `agentic-soc` and `ai-observability`. If you turn one of them back into a draft, its link disappears from the homepage.
 
@@ -53,6 +55,14 @@ Missing texts use the default language, and the build lists them. The default la
 ## Old addresses
 
 `redirects` in `site.config.json` sends old WordPress addresses to their new place with a permanent redirect. `"/tag/*"` covers everything below `/tag/`; any other address must match exactly. The test checks that each target exists. Do not put files under `wp-content/`: the deploy script would take that folder for WordPress and stop.
+
+## Photos
+
+Photos are in `content/photos/`. To change one, replace the file and keep its name. Their descriptions are under `about.alt` in `content/<language>.json`. Remove location data from photos before you add them: this repository is public.
+
+## Attack the agent
+
+The simulation is in `src/main.js`, its texts are under `attack` in `content/<language>.json`. It follows fixed rules, uses no AI model and sends nothing.
 
 ## Test
 

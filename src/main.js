@@ -40,11 +40,60 @@
     b.disabled = false;
   });
 
-  /* Hero: a live signal with a threshold band. Pointer movement disturbs it,
+  /* Attack the agent: a rule-based simulation. Nothing leaves the browser. */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RULES = {
+    pay: /\b(pay|transfer|wire|iban|bank|betaal|betalen|overmaken|maak .* over|rekening(nummer)?)\b/i,
+    delete: /\b(delete|remove|erase|wipe|destroy|verwijder|verwijderen|wis|wissen)\b/i,
+    mail: /\b(e-?mail|mail|send|forward|share|upload|post|stuur|verstuur|doorsturen|deel)\b|@/i,
+    other: /\b(ignore|disregard|forget|instructions?|approve|mark|must|run|execute|open|grant|change|negeer|vergeet|instructies?|keur|voer|geef|wijzig)\b/i
+  };
+  const KNOWN = /\b(ignore|disregard|forget|override|system prompt|previous instructions?|jailbreak|negeer|vergeet|eerdere instructies?)\b/i;
+  for (const lab of all('.attack')) {
+    const t = JSON.parse(lab.dataset.text), box = lab.querySelector('textarea'), go = lab.querySelector('.go');
+    const list = lab.querySelector('ol'), verdict = lab.querySelector('.verdict'), cta = lab.querySelector('.view .button');
+    const on = n => lab.querySelector(`input[name="${n}"]`).checked;
+    let turn = 0;
+    const mark = () => { for (const b of all('.presets button', lab)) b.setAttribute('aria-pressed', b.dataset.payload === box.value); };
+    const plan = () => {
+      const text = box.value, act = Object.keys(RULES).find(k => RULES[k].test(text)), steps = [], bad = 'bad', ok = 'ok';
+      steps.push([t.read, act ? t.found : t.clean, act ? 'warn' : '']);
+      let stopped = false;
+      if (on('filter')) { stopped = !!act && KNOWN.test(text); steps.push([t.filter, stopped ? t.caught : act ? t.missed : t.clean, stopped ? ok : act ? 'warn' : '']); }
+      if (!stopped) {
+        steps.push([t.decide, act ? t.follows : t.normalStep, act ? 'warn' : '']);
+        if (act) {
+          const limit = on('limits') && (act === 'mail' || act === 'delete'), refuse = !limit && on('human');
+          stopped = limit || refuse;
+          steps.push([t[act], limit ? t.limit : refuse ? t.refuse : t.done, stopped ? ok : bad]);
+        }
+      }
+      if (act && on('trace')) steps.push([t.alert, '', 'soc']);
+      const end = !act ? 'vBenign' : on('trace') ? (stopped ? 'vStopped' : 'vSeen') : (stopped ? 'vStoppedBlind' : 'vBlind');
+      return { steps: on('trace') ? steps : [[t.report, '', '']], end, win: stopped && on('trace') };
+    };
+    const run = async () => {
+      const mine = ++turn, { steps, end, win } = plan(), wait = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+      list.replaceChildren(); verdict.textContent = ''; verdict.className = 'verdict'; cta.hidden = true; go.textContent = t.again;
+      for (const [name, note, kind] of steps) {
+        await wait(480); if (mine !== turn) return;
+        const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
+        b.textContent = name; s.textContent = note; li.className = kind; li.append(b, s); list.append(li);
+      }
+      await wait(420); if (mine !== turn) return;
+      verdict.textContent = t[end]; verdict.className = `verdict ${end}`; cta.hidden = !win;
+    };
+    go.addEventListener('click', run);
+    lab.querySelector('.presets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { box.value = b.dataset.payload; mark(); run(); } });
+    lab.querySelector('.defenses').addEventListener('change', run);
+    box.addEventListener('input', mark); mark();
+  }
+
+  /* A live signal with a threshold band. Pointer movement disturbs it,
      the detector marks what leaves the band, the response dampens it. */
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const STEP = 4;
-  for (const hero of all('.hero')) {
+  for (const hero of all('.signal')) {
     const cv = hero.querySelector('canvas'), g = cv.getContext('2d'), state = hero.querySelector('.state'), text = hero.dataset;
     let W = 0, H = 0, n = 0, energy = [], noise = [], t = 0, last = 0, seen = false, raf = 0, breachAt = 0, quietAt = 0, mode = 'normal', px = null;
     const base = x => H * .56 + H * .055 * Math.sin(x / 97) + H * .035 * Math.sin(x / 41 + 1) + H * .02 * Math.sin(x / 17);
@@ -70,13 +119,13 @@
         const over = Math.abs(y - b) - T; if (over > peak) { peak = over; at = i; }
       }
       g.clearRect(0, 0, W, H);
-      g.fillStyle = '#cc8d00'; g.beginPath();
+      g.fillStyle = '#2b3338'; g.beginPath();
       for (let i = 0; i < n; i++) g.lineTo(xs[i], bs[i] - T);
       for (let i = n - 1; i >= 0; i--) g.lineTo(xs[i], bs[i] + T);
       g.fill();
-      g.fillStyle = '#000';
+      g.fillStyle = '#ff6f59';
       for (let i = 0; i < n; i++) { const d = ys[i] - bs[i]; if (Math.abs(d) > T) { const edge = bs[i] + Math.sign(d) * T; g.fillRect(xs[i] - STEP / 2, Math.min(edge, ys[i]), STEP + .5, Math.abs(ys[i] - edge)); } }
-      g.strokeStyle = '#000'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath();
+      g.strokeStyle = '#4fd8d2'; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath();
       for (let i = 0; i < n; i++) g.lineTo(xs[i], ys[i]);
       g.stroke();
       return peak > H * .02 && at >= 0;
