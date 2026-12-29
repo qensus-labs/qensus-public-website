@@ -23,14 +23,6 @@
     "/tag/*": "/news/"
   },
   "privacyUrl": "",
-  "partners": [
-    "Elastic",
-    "Microsoft",
-    "ServiceNow",
-    "Splunk",
-    "CNCF",
-    "OpenSSF"
-  ],
   "projects": [
     {
       "name": "Qensus Labs",

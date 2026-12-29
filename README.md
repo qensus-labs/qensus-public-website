@@ -37,6 +37,10 @@ Add `content/pages/<name>.md` with a `title` (and optionally a `description`) be
 
 `privacy.md` is the privacy statement. The footer links to it automatically.
 
+## Change the partners
+
+Partners are under `partners.items` in `content/<language>.json`, with a `name` and a `text`. `size` is `large`, `medium` or `small` and shows how close the partnership is. For a link, add `link` (the text) and `page` (a page of this site) or `anchor` (a part of the homepage). Colors follow the order; from the twelfth partner on they repeat.
+
 ## Add a language
 
 1. Copy `content/en.json` to, for example, `content/de.json` and translate it.

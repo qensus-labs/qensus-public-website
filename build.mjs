@@ -215,7 +215,7 @@ ${photo(c, 'stage.webp', a.alt.stage)}
 
 function trainingPartner(c) {
   const p = c.t.training.partner;
-  return `<div class="wrap highlight partner">${photo(c, 'trainer.webp', p.alt)}<div><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><ul>${p.topics.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="button" href="${esc(p.url)}" rel="noopener">${esc(p.link)}</a></div></div>`;
+  return `<div class="wrap highlight partner" id="${c.id('eduvision')}">${photo(c, 'trainer.webp', p.alt)}<div><h2>${esc(p.title)}</h2><p>${esc(p.text)}</p><ul>${p.topics.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="button" href="${esc(p.url)}" rel="noopener">${esc(p.link)}</a></div></div>`;
 }
 
 function home(c) {
@@ -232,8 +232,8 @@ ${about(c)}
 <section class="training" id="${c.id('training')}"><div class="wrap withphoto"><div><h2>${esc(t.training.title)}</h2>
 <ul class="courses">${courses.slice(0, 6).map(k => courseRow(c, k, 'h3')).join('')}</ul>
 <a class="button" href="${c.url('training')}">${esc(t.training.all)}</a></div>${photo(c, 'speaking.webp', t.about.alt.speaking)}</div>${trainingPartner(c)}</section>
-<section class="partners" id="${c.id('partners')}"><div class="wrap"><h2>${esc(t.partners.title)}</h2>
-<ul class="names">${cfg.partners.map(p => `<li>${esc(p)}</li>`).join('')}</ul>${paras(t.partners.body)}</div></section>
+<section class="partners" id="${c.id('partners')}"><div class="wrap split"><h2>${esc(t.partners.title)}</h2><div>${paras(t.partners.body)}</div></div>
+<ul class="cube">${t.partners.items.map(p => `<li class="${esc(p.size)}"><h3>${esc(p.name)}</h3><p>${esc(p.text)}</p>${p.link ? `<a href="${c.url(p.page, p.anchor)}">${esc(p.link)}</a>` : ''}</li>`).join('')}</ul></section>
 <section class="news" id="${c.id('news')}"><div class="wrap"><h2>${esc(t.news.title)}</h2>
 <div class="stories"><div class="first">${story(c, first, 'h3')}</div><ul>${rest.map(n => `<li>${story(c, n, 'h3')}</li>`).join('')}</ul></div>
 <a class="button" href="${c.url('news')}">${esc(t.news.all)}</a></div></section>
