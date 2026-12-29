@@ -95,7 +95,7 @@
   const flat = still || !CSS.supports('transform-style', 'preserve-3d');
   for (const play of flat ? [] : all('.cubeplay')) {
     const wrap = play.parentElement, list = wrap.querySelector('ul.cube'), cube = play.querySelector('.cube3');
-    const view = play.querySelector('.cubeview'), status = play.querySelector('.cubestatus'), you = play.querySelector('.cubeyou');
+    const view = play.querySelector('.cubeview'), status = play.querySelector('.cubestatus'), us = play.querySelector('.cubeqensus');
     const scramble = play.querySelector('.scramble'), solve = play.querySelector('.solve');
     const buttons = all('.cubefaces button', play), keys = buttons.map(b => b.dataset.face);
     // 3x3 matrices as rows. Axes as in CSS: x to the right, y down, z toward the viewer.
@@ -138,8 +138,8 @@
       const key = keys[f];
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === f));
       for (const li of list.children) li.hidden = li.dataset.face !== key;
-      list.hidden = key === 'you';
-      you.hidden = key !== 'you';
+      list.hidden = key === 'qensus';
+      us.hidden = key !== 'qensus';
     };
     const face = f => { orient(mul(TILT, TO_FRONT[f])); show(f); };
     buttons.forEach((b, i) => b.addEventListener('click', () => face(i)));

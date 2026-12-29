@@ -226,7 +226,7 @@ function cubePlay(c) {
 <div class="cubeview" aria-hidden="true"><div class="cubetilt"><div class="cube3"></div></div></div>
 <div class="cubectl"><p>${esc(k.hint)}</p><div class="cubefaces" role="group" aria-label="${esc(k.facesLabel)}">${k.faces.map(([key, name]) => `<button type="button" data-face="${esc(key)}" aria-pressed="false">${esc(name)}</button>`).join('')}</div>
 <p class="cubemoves"><button type="button" class="scramble">${esc(k.scramble)}</button><button type="button" class="solve" disabled>${esc(k.solve)}</button></p><p class="cubestatus" role="status"></p></div>
-<div class="cubeyou" data-face="you"><h3>${esc(k.you.name)}</h3><p>${esc(k.you.text)}</p><a href="#${c.id('contact')}">${esc(k.you.link)}</a></div>
+<div class="cubeqensus" data-face="qensus"><h3>${esc(k.qensus.name)}</h3><p>${esc(k.qensus.text)}</p><a href="#${c.id('contact')}">${esc(k.qensus.link)}</a></div>
 </div>`;
 }
 

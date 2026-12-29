@@ -252,15 +252,15 @@
       "faces": [
         [
           "elastic",
-          "Elastic"
+          "Elastic AlertZero"
         ],
         [
           "microsoft",
-          "Microsoft"
+          "Microsoft Perception"
         ],
         [
           "eduvision",
-          "Eduvision"
+          "Modern SIEM Training"
         ],
         [
           "open",
@@ -268,15 +268,15 @@
         ],
         [
           "tech",
-          "Technologie"
+          "SecOps platforms"
         ],
         [
-          "you",
-          "Jij?"
+          "qensus",
+          "Qensus"
         ]
       ],
-      "you": {
-        "name": "Jouw bedrijf?",
+      "qensus": {
+        "name": "Qensus",
         "text": "Mist er een stukje? We lossen graag samen de volgende puzzel op.",
         "link": "Plan een gesprek"
       }
